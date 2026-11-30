@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUXURY WATCHES — Vaqtingizni uslub bilan qadrlang</title>
+  <!-- Google Fonts: Cinzel, Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Custom CSS Files -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo" onclick="navigateSection('home')">
+        <i data-lucide="watch" class="gold-icon"></i>
+        <span>LUXURY <strong>WATCHES</strong></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active" data-nav="home" onclick="navigateSection('home')">Home</a>
+        <a href="#catalog" class="nav-link" data-nav="all" onclick="filterByGender('all')">Barcha soatlar</a>
+        <a href="#catalog" class="nav-link" data-nav="Erkaklar" onclick="filterByGender('Erkaklar')">Erkaklar soatlari</a>
+        <a href="#catalog" class="nav-link" data-nav="Ayollar" onclick="filterByGender('Ayollar')">Ayollar soatlari</a>
+        <a href="#brands" class="nav-link" data-nav="brands" onclick="navigateSection('brands')">Brendlar</a>
+        <a href="#about" class="nav-link" data-nav="about" onclick="navigateSection('about')">Biz haqimizda</a>
+        <a href="#contact" class="nav-link" data-nav="contact" onclick="navigateSection('contact')">Aloqa</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Theme Switcher -->
+        <button class="icon-btn" id="themeToggle" title="Tun / Kun rejimi" aria-label="Theme toggle">
+          <i data-lucide="sun" id="themeIcon"></i>
+        </button>
+
+        <!-- Wishlist Button -->
+        <button class="icon-btn badge-btn" id="wishlistOpenBtn" title="Sevimlilar">
+          <i data-lucide="heart"></i>
+          <span class="badge" id="wishlistCount">0</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button class="icon-btn badge-btn" id="cartOpenBtn" title="Savatcha">
+          <i data-lucide="shopping-bag"></i>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+
+        <!-- Login / User Button -->
+        <button class="btn-outline-gold btn-sm" id="authOpenBtn">
+          <i data-lucide="user"></i>
+          <span id="authBtnText">Kirish</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="icon-btn mobile-toggle" id="mobileMenuBtn" aria-label="Menyuni ochish">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO & CAROUSEL SECTION ================= -->
+  <section class="hero" id="home">
+    <div class="hero-bg-glow"></div>
+    <div class="container hero-grid">
+      <div class="hero-content fade-in-up">
+        <span class="hero-subtitle">22 DAVLAT • 180+ EKSKLYUZIV MODELLAR</span>
+        <h1 class="hero-title">Vaqtingizni uslub bilan qadrlang</h1>
+        <p class="hero-desc">
+          Shveytsariya aniqligi, Yaponiya texnologiyasi va Yevropa hashamati bir joyda. 
+          Har bir soniyani san'at asariga aylantiruvchi original qo‘l soatlari kolleksiyasi.
+        </p>
+        <div class="hero-buttons">
+          <a href="#catalog" class="btn-gold">
+            <span>Xarid qilish</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+          <a href="#featured-sections" class="btn-outline-gold">
+            <span>Kolleksiyani ko‘rish</span>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>180+</strong>
+            <span>Original Modellar</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <strong>22</strong>
+            <span>Davlat Brendlari</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <strong>5 Yil</strong>
+            <span>Rasmiy Kafolat</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Auto Carousel -->
+      <div class="hero-carousel-wrapper">
+        <div class="carousel-container" id="heroCarousel">
+          <div class="carousel-track" id="carouselTrack">
+            <!-- Slides injected via JS -->
+          </div>
+          <button class="carousel-arrow prev" id="carouselPrev" aria-label="Oldingi slayd">
+            <i data-lucide="chevron-left"></i>
+          </button>
+          <button class="carousel-arrow next" id="carouselNext" aria-label="Keyingi slayd">
+            <i data-lucide="chevron-right"></i>
+          </button>
+          <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BRANDS MARQUEE / GRID ================= -->
+  <section class="brands-section" id="brands">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="eyebrow">JAHON BRENDLARI</span>
+        <h2>22 Davlatning Mashhur Soat Uylari</h2>
+      </div>
+      <div class="brands-grid" id="brandsGrid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURED TABS (BESTSELLERS / NEW / SALE) ================= -->
+  <section class="featured-section" id="featured-sections">
+    <div class="container">
+      <div class="featured-header">
+        <div>
+          <span class="eyebrow">TANLANGAN KOLLEKSIYA</span>
+          <h2>Maxsus Takliflar va Yangiliklar</h2>
+        </div>
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-tab="bestseller">Eng ko‘p sotilgan</button>
+          <button class="tab-btn" data-tab="new">Yangi kelganlar</button>
+          <button class="tab-btn" data-tab="sale">Chegirmadagi soatlar</button>
+        </div>
+      </div>
+      <div class="products-grid featured-grid" id="featuredGrid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN CATALOG WITH SEARCH & FILTERS ================= -->
+  <section class="catalog-section" id="catalog">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="eyebrow">TO‘LIQ KATALOG</span>
+        <h2>Eksklyuziv Qo‘l Soatlari (<span id="totalCatalogCount">180</span> ta)</h2>
+      </div>
+
+      <!-- Filter & Search Bar -->
+      <div class="filter-bar">
+        <div class="search-box">
+          <i data-lucide="search"></i>
+          <input type="text" id="searchInput" placeholder="Soat nomi, brend yoki davlat bo‘yicha qidirish..." />
+        </div>
+
+        <select id="genderFilter" class="filter-select" aria-label="Jins bo'yicha">
+          <option value="all">Barcha toifalar</option>
+          <option value="Erkaklar">Erkaklar soatlari</option>
+          <option value="Ayollar">Ayollar soatlari</option>
+          <option value="Unisex">Unisex</option>
+        </select>
+
+        <select id="countryFilter" class="filter-select" aria-label="Davlat bo'yicha">
+          <option value="all">Barcha davlatlar (22)</option>
+        </select>
+
+        <select id="brandFilter" class="filter-select" aria-label="Brend bo'yicha">
+          <option value="all">Barcha brendlar</option>
+        </select>
+
+        <select id="sortFilter" class="filter-select" aria-label="Saralash">
+          <option value="featured">Saralash: Tavsiya etilgan</option>
+          <option value="price-asc">Narx: Arzondan qimmatga</option>
+          <option value="price-desc">Narx: Qimmatdan arzonga</option>
+          <option value="rating-desc">Reyting: Eng yuqori</option>
+          <option value="newest">Eng yangilari</option>
+        </select>
+
+        <button class="btn-outline-gold btn-sm" id="resetFiltersBtn">
+          <i data-lucide="rotate-ccw"></i> Tozalash
+        </button>
+      </div>
+
+      <div class="results-meta">
+        <p>Ko‘rsatilmoqda: <strong id="showingCount">0</strong> ta mahsulot</p>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="catalogGrid">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </section>
+
+  <!-- ================= ADVANTAGES & ABOUT US ================= -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="eyebrow">BIZ HAQIMIZDA VA AFZALLIKLAR</span>
+        <h2>Nima Uchun Aynan LUXURY WATCHES?</h2>
+      </div>
+      <div class="advantages-grid">
+        <div class="adv-card">
+          <div class="adv-icon"><i data-lucide="shield-check"></i></div>
+          <h3>100% Original Kafolat</h3>
+          <p>Har bir soat xalqaro sertifikat, seriya raqami va 5 yillik rasmiy servis kafolati bilan taqdim etiladi.</p>
+        </div>
+        <div class="adv-card">
+          <div class="adv-icon"><i data-lucide="globe"></i></div>
+          <h3>22 Davlatdan To‘g‘ridan-to‘g‘ri</h3>
+          <p>Shveytsariya, Yaponiya, Germaniya va Italiya manufakturalaridan vositachilarsiz yetkazib beramiz.</p>
+        </div>
+        <div class="adv-card">
+          <div class="adv-icon"><i data-lucide="truck"></i></div>
+          <h3>Bepul VIP Yetkazib Berish</h3>
+          <p>O‘zbekiston va MDH bo‘ylab sug‘urtalangan maxsus kuryerlik xizmati orqali 24 soat ichida yetkazamiz.</p>
+        </div>
+        <div class="adv-card">
+          <div class="adv-icon"><i data-lucide="award"></i></div>
+          <h3>Shaxsiy Ekspert Maslahati</h3>
+          <p>Kolleksionerlar va sovg‘a tanlovchilar uchun individual soat tanlash va gravirovka xizmati mavjud.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="eyebrow">MIJOZLAR FIKRI</span>
+        <h2>Ishonch Bildirgan Kolleksionerlar</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Rolex Submariner modelini buyurtma qildim. Qadoqlanishi, hujjatlari va yetkazib berish tezligi eng yuqori darajada. Haqiqiy premium xizmat!"</p>
+          <div class="author">
+            <div class="avatar">AK</div>
+            <div>
+              <strong>Azizbek Karimov</strong>
+              <span>Toshkent • Tadbirkor</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Turmush o‘rtog‘imga Cartier Tank sovg‘a qildim. Saytdagi filtrlar orqali kerakli modelni topish juda qulay, maslahatchilar esa juda xushmuomala."</p>
+          <div class="author">
+            <div class="avatar">MR</div>
+            <div>
+              <strong>Malika Rahmonova</strong>
+              <span>Samarqand • Arxitektor</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Grand Seiko Snowflake va Junghans Max Bill soatlarini aynan shu yerdan oldim. Narxlar ham, sifat ham xalqaro butiklar bilan bir xil."</p>
+          <div class="author">
+            <div class="avatar">JB</div>
+            <div>
+              <strong>Jasur Bekmurodov</strong>
+              <span>Buxoro • Kolleksioner</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NEWSLETTER & CONTACT ================= -->
+  <section class="newsletter-section" id="contact">
+    <div class="container newsletter-box">
+      <div class="newsletter-text">
+        <span class="eyebrow">YANGILIKLARGA OBUNA</span>
+        <h2>Yopiq Auksionlar va Yangi Kolleksiyalardan Birinchi Bo‘lib Xabardor Bo‘ling</h2>
+        <p>Obuna bo‘ling va birinchi xaridingiz uchun <strong>10% maxsus promokod</strong>ga ega bo‘ling.</p>
+      </div>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" id="newsletterEmail" placeholder="Email manzilingizni kiriting..." required />
+        <button type="submit" class="btn-gold">Obuna bo‘lish</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="#home" class="logo">
+          <i data-lucide="watch" class="gold-icon"></i>
+          <span>LUXURY <strong>WATCHES</strong></span>
+        </a>
+        <p class="footer-desc">
+          Dunyoning 22 davlatidan keltirilgan eng nufuzli qo‘l soatlari internet-do‘koni. Vaqt va mukammallik uyg‘unligi.
+        </p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+          <a href="#" aria-label="Telegram"><i data-lucide="send"></i></a>
+          <a href="#" aria-label="YouTube"><i data-lucide="youtube"></i></a>
+          <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Tezkor Havolalar</h4>
+        <ul>
+          <li><a href="#home">Bosh sahifa</a></li>
+          <li><a href="#catalog" onclick="filterByGender('all')">Barcha soatlar</a></li>
+          <li><a href="#catalog" onclick="filterByGender('Erkaklar')">Erkaklar kolleksiyasi</a></li>
+          <li><a href="#catalog" onclick="filterByGender('Ayollar')">Ayollar kolleksiyasi</a></li>
+          <li><a href="#brands">Brendlar katalogi</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Mijozlar Uchun</h4>
+        <ul>
+          <li><a href="#about">Kafolat va Servis</a></li>
+          <li><a href="#about">Yetkazib berish shartlari</a></li>
+          <li><a href="#about">To‘lov usullari</a></li>
+          <li><a href="#contact">Maxfiylik siyosati</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Aloqa Markazi</h4>
+        <ul class="contact-list">
+          <li><i data-lucide="map-pin"></i> Toshkent sh., Amir Temur shoh ko‘chasi, 108</li>
+          <li><i data-lucide="phone"></i> +998 (71) 200-88-99</li>
+          <li><i data-lucide="mail"></i> vip@luxurywatches.uz</li>
+          <li><i data-lucide="clock"></i> Har kuni: 09:00 – 22:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 LUXURY WATCHES. Barcha huquqlar himoyalangan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= CART DRAWER ================= -->
+  <div class="drawer-overlay" id="cartOverlay"></div>
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3><i data-lucide="shopping-bag"></i> Savatcha (<span id="drawerCartCount">0</span>)</h3>
+      <button class="icon-btn" id="cartCloseBtn"><i data-lucide="x"></i></button>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer">
+      <!-- Cart items rendered by JS -->
+    </div>
+    <div class="drawer-footer" id="cartFooter">
+      <div class="cart-summary-row">
+        <span>Jami summa:</span>
+        <strong id="cartTotalPrice">$0</strong>
+      </div>
+      <button class="btn-gold full-width" id="checkoutBtn">
+        <span>Buyurtma berish</span>
+        <i data-lucide="check-circle"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= WISHLIST DRAWER ================= -->
+  <div class="drawer-overlay" id="wishlistOverlay"></div>
+  <aside class="drawer" id="wishlistDrawer">
+    <div class="drawer-header">
+      <h3><i data-lucide="heart"></i> Sevimlilar (<span id="drawerWishlistCount">0</span>)</h3>
+      <button class="icon-btn" id="wishlistCloseBtn"><i data-lucide="x"></i></button>
+    </div>
+    <div class="drawer-body" id="wishlistItemsContainer">
+      <!-- Wishlist items rendered by JS -->
+    </div>
+  </aside>
+
+  <!-- ================= PRODUCT DETAIL MODAL ================= -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-card product-modal-card">
+      <button class="modal-close" id="productModalClose"><i data-lucide="x"></i></button>
+      <div class="product-modal-grid" id="productModalBody">
+        <!-- Product details rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LOGIN / REGISTER MODAL ================= -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-card auth-modal-card">
+      <button class="modal-close" id="authModalClose"><i data-lucide="x"></i></button>
+      
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="loginTabBtn">Tizimga kirish</button>
+        <button class="auth-tab" id="registerTabBtn">Ro‘yxatdan o‘tish</button>
+      </div>
+
+      <!-- Login Form -->
+      <form class="auth-form" id="loginForm" novalidate>
+        <h3>Xush kelibsiz</h3>
+        <p class="auth-sub">Shaxsiy kabinetingizga kiring</p>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="example@mail.com" required />
+          <small class="error-msg" id="loginEmailErr"></small>
+        </div>
+
+        <div class="form-group">
+          <label>Parol</label>
+          <div class="password-wrapper">
+            <input type="password" id="loginPassword" placeholder="••••••••" required />
+            <button type="button" class="toggle-pass" data-target="loginPassword">
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+          <small class="error-msg" id="loginPassErr"></small>
+        </div>
+
+        <button type="submit" class="btn-gold full-width">Kirish</button>
+      </form>
+
+      <!-- Register Form -->
+      <form class="auth-form hidden" id="registerForm" novalidate>
+        <h3>Yangi hisob yaratish</h3>
+        <p class="auth-sub">VIP mijozlar klubiga qo‘shiling</p>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Ism</label>
+            <input type="text" id="regFirstName" placeholder="Azizbek" required />
+            <small class="error-msg" id="regFirstErr"></small>
+          </div>
+          <div class="form-group">
+            <label>Familiya</label>
+            <input type="text" id="regLastName" placeholder="Karimov" required />
+            <small class="error-msg" id="regLastErr"></small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="regEmail" placeholder="azizbek@mail.com" required />
+          <small class="error-msg" id="regEmailErr"></small>
+        </div>
+
+        <div class="form-group">
+          <label>Telefon raqami</label>
+          <input type="tel" id="regPhone" placeholder="+998 90 123 45 67" required />
+          <small class="error-msg" id="regPhoneErr"></small>
+        </div>
+
+        <div class="form-group">
+          <label>Parol</label>
+          <div class="password-wrapper">
+            <input type="password" id="regPassword" placeholder="Kamida 6 ta belgi" required />
+            <button type="button" class="toggle-pass" data-target="regPassword">
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+          <small class="error-msg" id="regPassErr"></small>
+        </div>
+
+        <div class="form-group">
+          <label>Parolni tasdiqlash</label>
+          <div class="password-wrapper">
+            <input type="password" id="regConfirmPassword" placeholder="Parolni qayta kiriting" required />
+            <button type="button" class="toggle-pass" data-target="regConfirmPassword">
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+          <small class="error-msg" id="regConfirmErr"></small>
+        </div>
+
+        <button type="submit" class="btn-gold full-width">Ro‘yxatdan o‘tish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= TOAST NOTIFICATION ================= -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

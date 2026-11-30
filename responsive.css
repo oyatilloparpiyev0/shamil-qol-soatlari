@@ -1,0 +1,191 @@
+/* ================= LARGE TABLETS & SMALL LAPTOPS (<= 1180px) ================= */
+@media (max-width: 1180px) {
+  .nav-links {
+    gap: 14px;
+  }
+
+  .nav-link {
+    font-size: 0.84rem;
+  }
+
+  .hero-title {
+    font-size: 2.8rem;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .filter-bar {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .advantages-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ================= TABLETS (<= 960px) ================= */
+@media (max-width: 960px) {
+  .mobile-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 78px;
+    left: 0;
+    width: 100%;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 24px;
+    gap: 14px;
+    transform: translateY(-130%);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+  }
+
+  .nav-links.open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons,
+  .hero-stats {
+    justify-content: center;
+  }
+
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .newsletter-box {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .newsletter-form {
+    min-width: 100%;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .product-modal-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= MOBILE PHONES (<= 680px) ================= */
+@media (max-width: 680px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .logo span {
+    font-size: 1rem;
+  }
+
+  .btn-outline-gold.btn-sm span {
+    display: none;
+  }
+
+  .hero {
+    padding: 40px 0 60px;
+  }
+
+  .hero-title {
+    font-size: 2.15rem;
+  }
+
+  .hero-stats {
+    gap: 16px;
+  }
+
+  .stat-item strong {
+    font-size: 1.3rem;
+  }
+
+  .carousel-slide {
+    padding: 16px;
+  }
+
+  .carousel-slide img {
+    height: 250px;
+  }
+
+  .section-header-center h2,
+  .featured-header h2 {
+    font-size: 1.7rem;
+  }
+
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .product-img-wrap {
+    height: 170px;
+  }
+
+  .product-body {
+    padding: 12px;
+  }
+
+  .product-title {
+    font-size: 0.92rem;
+  }
+
+  .card-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .advantages-grid,
+  .footer-grid,
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .newsletter-box {
+    padding: 28px 20px;
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+  }
+
+  .modal-card {
+    padding: 22px 16px;
+  }
+}
+
+/* ================= EXTRA SMALL PHONES (<= 400px) ================= */
+@media (max-width: 400px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-img-wrap {
+    height: 210px;
+  }
+}
